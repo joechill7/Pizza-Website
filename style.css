@@ -1,0 +1,221 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000; /* black background */
+    text-align: center;
+    color: white;
+}
+
+/* Header */
+header h1 {
+    background-color: #000;
+    color: #ff8800; /* orange heading */
+    padding: 30px;
+    margin: 0;
+    font-size: 2.8em;
+    letter-spacing: 2px;
+}
+
+/* Optional image styling */
+.image-container {
+    margin-top: 30px;
+}
+
+.pizza-image {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #ff8800;
+}
+
+/* Container for both boxes */
+.button-box-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 60px;
+    gap: 40px;
+}
+
+/* Each button "box" */
+.button-box {
+    background-color: #111;
+    border: 2px solid #ff8800;
+    border-radius: 15px;
+    padding: 30px;
+    width: 250px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.button-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff8800;
+}
+
+/* Main clickable button */
+.main-button {
+    display: block;
+    background-color: transparent;
+    color: #ff8800;
+    font-size: 1.8em;
+    font-weight: bold;
+    text-decoration: none;
+    border: 2px solid #ff8800;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    background-color: #ff8800;
+    color: black;
+}
+
+/* Description text under buttons */
+.description {
+    color: #ccc;
+    font-size: 1em;
+    margin: 0;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    .button-box-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .button-box {
+        width: 80%;
+    }
+}
+body{
+	color:orange;
+}
+/* Order form styling */
+.order-form {
+    background: #111;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    border: 2px solid #ff8800;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #ff8800;
+    text-align: left;
+}
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    color: #ff8800;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ff8800;
+    background: #222;
+    color: white;
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+select:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ff8800;
+}
+
+button.main-button {
+    display: block;
+    width: 100%;
+    background-color: #ff8800;
+    color: white;
+    font-size: 1.2em;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.main-button:hover {
+    background-color: #ffa733;
+    transform: scale(1.05);
+}
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: 2px solid #ff8800;
+    border-radius: 8px;
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    box-shadow: 0 0 10px #ff8800;
+}
+.cart-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+#cartItems {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 1.1em;
+}
+
+#total {
+    color: #ff8800;
+    margin-bottom: 30px;
+    font-size: 1.3em;
+    text-shadow: 0 0 8px #ff8800;
+}
+
+#placeOrder {
+    background-color: #ff8800;
+    border: none;
+    color: black;
+    font-size: 1.2em;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#placeOrder:hover {
+    background-color: #ffaa33;
+    box-shadow: 0 0 15px #ff8800;
+}
+
+#orderMessage {
+    margin-top: 30px;
+    font-size: 1.3em;
+    color: #00ff99;
+    text-shadow: 0 0 8px #00ff99;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.visible {
+    opacity: 1;
+    visibility: visible;
+}

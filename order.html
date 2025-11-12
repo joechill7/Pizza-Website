@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online - Panther Pizza Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Order Online</h1>
+    </header>
+
+    <main>
+        <form class="order-form" id="orderForm">
+
+            <!-- Pizzas -->
+            <div class="form-section">
+                <label for="pizza">🍕 Choose Your Pizza:</label>
+                <select id="pizza" name="pizza">
+                    <option value="">-- Select a Pizza --</option>
+                    <option value="Pepperoni Pizza - $12.99">Pepperoni Pizza - $12.99</option>
+                    <option value="Cheese Pizza - $10.99">Cheese Pizza - $10.99</option>
+                    <option value="Veggie Pizza - $11.99">Veggie Pizza - $11.99</option>
+                    <option value="Meat Lovers Pizza - $13.99">Meat Lovers Pizza - $13.99</option>
+                    <option value="BBQ Chicken Pizza - $13.49">BBQ Chicken Pizza - $13.49</option>
+                </select>
+                <label for="pizza-qty">Quantity:</label>
+                <input type="number" id="pizza-qty" name="pizza-qty" value="1" min="1">
+            </div>
+
+            <!-- Wings -->
+            <div class="form-section">
+                <label for="wings">🍗 Choose Your Wings:</label>
+                <select id="wings" name="wings">
+                    <option value="">-- Select Wing Size --</option>
+                    <option value="6 Wings - $7.99">6 Wings - $7.99</option>
+                    <option value="12 Wings - $13.99">12 Wings - $13.99</option>
+                    <option value="24 Wings - $24.99">24 Wings - $24.99</option>
+                </select>
+
+                <label for="wing-flavor">Wing Flavor:</label>
+                <select id="wing-flavor" name="wing-flavor">
+                    <option value="">-- Select Flavor --</option>
+                    <option value="Buffalo">Buffalo</option>
+                    <option value="BBQ">BBQ</option>
+                    <option value="Garlic Parmesan">Garlic Parmesan</option>
+                    <option value="Lemon Pepper">Lemon Pepper</option>
+                    <option value="Sweet Chili">Sweet Chili</option>
+                </select>
+
+                <label for="wings-qty">Quantity:</label>
+                <input type="number" id="wings-qty" name="wings-qty" value="1" min="1">
+            </div>
+
+            <!-- Hoagies -->
+            <div class="form-section">
+                <label for="hoagie">🥖 Choose a Hoagie:</label>
+                <select id="hoagie" name="hoagie">
+                    <option value="">-- Select Hoagie --</option>
+                    <option value="Italian Hoagie - $9.99">Italian Hoagie - $9.99</option>
+                    <option value="Steak & Cheese Hoagie - $10.99">Steak & Cheese Hoagie - $10.99</option>
+                    <option value="Turkey & Provolone Hoagie - $9.49">Turkey & Provolone Hoagie - $9.49</option>
+                    <option value="Veggie Hoagie - $8.99">Veggie Hoagie - $8.99</option>
+                </select>
+                <label for="hoagie-qty">Quantity:</label>
+                <input type="number" id="hoagie-qty" name="hoagie-qty" value="1" min="1">
+            </div>
+
+            <!-- Desserts -->
+            <div class="form-section">
+                <label for="dessert">🍰 Choose a Dessert:</label>
+                <select id="dessert" name="dessert">
+                    <option value="">-- Select Dessert --</option>
+                    <option value="Chocolate Chip Cookies (3) - $3.99">Chocolate Chip Cookies (3) - $3.99</option>
+                    <option value="Fudge Brownie - $2.99">Fudge Brownie - $2.99</option>
+                    <option value="Vanilla Cupcake - $2.49">Vanilla Cupcake - $2.49</option>
+                    <option value="Ice Cream Scoop - $1.99">Ice Cream Scoop - $1.99</option>
+                </select>
+                <label for="dessert-qty">Quantity:</label>
+                <input type="number" id="dessert-qty" name="dessert-qty" value="1" min="1">
+            </div>
+
+            <!-- Go to Cart Button -->
+            <button type="button" class="main-button" id="goToCart">Go to Cart</button>
+        </form>
+
+        <a href="index.html" class="main-button">⬅ Back to Home</a>
+    </main>
+
+    <script>
+        document.getElementById("goToCart").addEventListener("click", function() {
+            // Get selected values and quantities
+            const order = {
+                pizza: document.getElementById("pizza").value,
+                pizzaQty: document.getElementById("pizza-qty").value,
+                wings: document.getElementById("wings").value,
+                wingFlavor: document.getElementById("wing-flavor").value,
+                wingsQty: document.getElementById("wings-qty").value,
+                hoagie: document.getElementById("hoagie").value,
+                hoagieQty: document.getElementById("hoagie-qty").value,
+                dessert: document.getElementById("dessert").value,
+                dessertQty: document.getElementById("dessert-qty").value
+            };
+
+            // Store selections in local storage
+            localStorage.setItem("order", JSON.stringify(order));
+
+            // Go to cart page
+            window.location.href = "cart.html";
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Panther Pizza Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Your Cart</h1>
+    </header>
+
+    <main>
+        <div class="cart-container">
+            <ul id="cartItems"></ul>
+            <h2 id="total">Total: $0.00</h2>
+
+            <button id="placeOrder" class="main-button">Place Order</button>
+            <a href="order.html" class="main-button">⬅ Back to Order</a>
+
+            <div id="orderMessage" class="hidden">Thank you for placing your order! 🍕</div>
+        </div>
+    </main>
+
+    <script>
+        // Retrieve the saved order from local storage
+        const order = JSON.parse(localStorage.getItem("order"));
+        const cartItems = document.getElementById("cartItems");
+        const totalDisplay = document.getElementById("total");
+
+        let total = 0;
+
+        // Add items to cart list
+        if (order) {
+            function addItem(name, qty, flavor = "") {
+                if (name && qty > 0) {
+                    const li = document.createElement("li");
+                    li.textContent = `${qty} × ${name} ${flavor ? "(" + flavor + ")" : ""}`;
+                    cartItems.appendChild(li);
+
+                    const priceMatch = name.match(/\$([0-9]+\.[0-9]+)/);
+                    if (priceMatch) total += parseFloat(priceMatch[1]) * qty;
+                }
+            }
+
+            addItem(order.pizza, order.pizzaQty);
+            addItem(order.wings, order.wingsQty, order.wingFlavor);
+            addItem(order.hoagie, order.hoagieQty);
+            addItem(order.dessert, order.dessertQty);
+        }
+
+        totalDisplay.textContent = `Total: $${total.toFixed(2)}`;
+
+        // Handle "Place Order" click
+        document.getElementById("placeOrder").addEventListener("click", function() {
+            const message = document.getElementById("orderMessage");
+            message.classList.remove("hidden");
+            message.classList.add("visible");
+
+            // Optionally clear cart after confirming
+            localStorage.removeItem("order");
+        });
+    </script>
+
+</body>
+</html>
